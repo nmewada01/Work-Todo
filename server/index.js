@@ -7,8 +7,8 @@ const start = async () => {
   await connectDatabase();
 
   const app = createApp();
-  const port = Number(process.env.API_PORT) || 5001;
-  const server = app.listen(port, () => {
+  const port = Number(process.env.PORT || process.env.API_PORT) || 5001;
+  const server = app.listen(port, "0.0.0.0", () => {
     console.log(`Work Todo API listening on port ${port}`);
   });
 
