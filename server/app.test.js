@@ -292,7 +292,7 @@ describe("Work Todo API", () => {
       .expect(400);
   });
 
-  test("tracks status transitions and returns a private seven-day progress summary", async () => {
+  test("tracks current completion state and returns a private seven-day progress summary", async () => {
     const owner = await createAccount();
     const otherUser = await createAccount({
       name: "Other User",
@@ -337,6 +337,52 @@ describe("Work Todo API", () => {
       .set("Authorization", `Bearer ${owner.token}`)
       .send({ task_status: "done" })
       .expect(200);
+    const progressAfterCompletion = await request(app)
+      .get("/dashboard/progress")
+      .set("Authorization", `Bearer ${owner.token}`)
+      .expect(200);
+    assert.equal(
+      progressAfterCompletion.body.completions.reduce(
+        (total, day) => total + day.count,
+        0
+      ),
+      2
+    );
+
+    await request(app)
+      .patch(`/tasks/${taskToComplete.body.id}`)
+      .set("Authorization", `Bearer ${owner.token}`)
+      .send({ task_status: "in-progress" })
+      .expect(200);
+    const progressAfterReopening = await request(app)
+      .get("/dashboard/progress")
+      .set("Authorization", `Bearer ${owner.token}`)
+      .expect(200);
+    assert.equal(
+      progressAfterReopening.body.completions.reduce(
+        (total, day) => total + day.count,
+        0
+      ),
+      1
+    );
+
+    await request(app)
+      .patch(`/tasks/${taskToComplete.body.id}`)
+      .set("Authorization", `Bearer ${owner.token}`)
+      .send({ task_status: "done" })
+      .expect(200);
+    const progressAfterRecompletion = await request(app)
+      .get("/dashboard/progress")
+      .set("Authorization", `Bearer ${owner.token}`)
+      .expect(200);
+    assert.equal(
+      progressAfterRecompletion.body.completions.reduce(
+        (total, day) => total + day.count,
+        0
+      ),
+      2
+    );
+
     await request(app)
       .patch(`/tasks/${taskCreatedDone.body.id}`)
       .set("Authorization", `Bearer ${owner.token}`)

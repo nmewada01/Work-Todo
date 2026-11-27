@@ -347,16 +347,23 @@ const createApp = ({
           {
             $match: {
               user: userId,
-              toStatus: "done",
               changedAt: { $gte: startDate, $lt: endDate },
             },
           },
+          { $sort: { task: 1, changedAt: -1, _id: -1 } },
+          {
+            $group: {
+              _id: "$task",
+              latestEvent: { $first: "$$ROOT" },
+            },
+          },
+          { $match: { "latestEvent.toStatus": "done" } },
           {
             $group: {
               _id: {
                 $dateToString: {
                   format: "%Y-%m-%d",
-                  date: "$changedAt",
+                  date: "$latestEvent.changedAt",
                   timezone: "UTC",
                 },
               },

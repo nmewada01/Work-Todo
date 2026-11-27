@@ -153,7 +153,8 @@ const ProgressOverview = () => {
               <Box>
                 <Heading size="md">Completed tasks</Heading>
                 <Text color="gray.600" fontSize="sm" mt={1}>
-                  Daily completions over the last 7 days
+                  Tasks still marked done, by their latest completion date
+                  (last 7 days)
                 </Text>
               </Box>
               <Text fontWeight="bold" fontSize="lg">

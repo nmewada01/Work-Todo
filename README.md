@@ -12,9 +12,10 @@ Personal, Official, and Others categories, and can add custom tags; task data
 remains private per user. Search task titles, details, and tags, filter by
 status and category, and sort by update time, creation time, or title to keep a
 busy board manageable. The Progress Overview shows current active task totals
-and daily completions over the past seven days; status history is recorded
-going forward, so older task changes are not included. Tasks can also have a
-due date and low, medium, or high priority. In-app reminders show active tasks
+and tasks still marked done, grouped by their latest completion date over the
+past seven days; status history is recorded going forward, so older task
+changes are not included. Tasks can also have a due date and low, medium, or
+high priority. In-app reminders show active tasks
 that are due today or overdue while the app is open.
 
 ### Tech stack
