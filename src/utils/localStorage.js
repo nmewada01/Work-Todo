@@ -11,4 +11,10 @@ const saveLocalData = (key, value) => {
   }
 };
 
-export { getLocalData, saveLocalData };
+const removeLocalData = (key) => {
+  if (key) {
+    localStorage.removeItem(key);
+  }
+};
+
+export { getLocalData, removeLocalData, saveLocalData };

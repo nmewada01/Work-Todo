@@ -1,18 +1,9 @@
-import { ChevronDownIcon } from "@chakra-ui/icons";
 import {
   Box,
   Button,
-  Editable,
-  EditablePreview,
-  EditableTextarea,
   FormControl,
   FormLabel,
   Input,
-  Menu,
-  MenuButton,
-  MenuItemOption,
-  MenuList,
-  MenuOptionGroup,
   Modal,
   ModalBody,
   ModalCloseButton,
@@ -21,22 +12,28 @@ import {
   ModalHeader,
   ModalOverlay,
   Select,
+  Textarea,
+  useToast,
 } from "@chakra-ui/react";
-import React, { useReducer } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useLocation, useNavigate } from "react-router-dom";
-import { createTask, getTasks } from "../Redux/AppReducer/action";
+import React, { useEffect, useReducer, useState } from "react";
+import { useDispatch } from "react-redux";
+import { createTask } from "../Redux/AppReducer/action";
+import TagSelector from "../Components/TagSelector";
 
 const initialState = {
   title: "",
-  description: "Default Description",
+  description: "",
   task_status: "todo",
-  tags: ["Others"],
+  priority: "medium",
+  dueDate: "",
+  tags: [],
   subTasks: [],
 };
 
 const reducer = (state, action) => {
   switch (action.type) {
+    case "reset":
+      return { ...initialState };
     case "title":
       return {
         ...state,
@@ -53,6 +50,16 @@ const reducer = (state, action) => {
         ...state,
         task_status: action.payload,
       };
+    case "priority":
+      return {
+        ...state,
+        priority: action.payload,
+      };
+    case "dueDate":
+      return {
+        ...state,
+        dueDate: action.payload,
+      };
     case "tags":
       return {
         ...state,
@@ -65,23 +72,42 @@ const reducer = (state, action) => {
 
 const CreateTask = ({ isOpen, onClose }) => {
   const [state, setState] = useReducer(reducer, initialState);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const dispatch = useDispatch();
-  const tagList = useSelector((state) => state.AppReducer.tags);
-  const navigate = useNavigate();
-  const location = useLocation();
+  const toast = useToast();
 
-  const createTaskHandler = () => {
-    //api call to add the new task
-    dispatch(createTask(state))
-      .then(() => dispatch(getTasks()))
-      .then(() => {
-        if (location.pathname !== "/") {
-          navigate("/");
-          onClose();
-        } else {
-          onClose();
-        }
+  useEffect(() => {
+    if (isOpen) {
+      setState({ type: "reset" });
+    }
+  }, [isOpen]);
+
+  const createTaskHandler = async () => {
+    if (!state.title.trim()) {
+      toast({
+        title: "Enter a task title",
+        status: "warning",
+        duration: 2500,
+        isClosable: true,
       });
+      return;
+    }
+    setIsSubmitting(true);
+    const created = await dispatch(
+      createTask({ ...state, title: state.title.trim() })
+    );
+    setIsSubmitting(false);
+    if (!created) {
+      toast({
+        title: "Couldn't create task",
+        description: "Please check your connection and try again.",
+        status: "error",
+        duration: 3000,
+        isClosable: true,
+      });
+      return;
+    }
+    onClose();
   };
 
   return (
@@ -99,23 +125,21 @@ const CreateTask = ({ isOpen, onClose }) => {
               onChange={(e) =>
                 setState({ type: "title", payload: e.target.value })
               }
-              placeholder="
-                Title"
+              placeholder="What needs to be done?"
             />
           </FormControl>
 
           {/* Description */}
           <FormControl mt={4}>
             <FormLabel>Description</FormLabel>
-            <Editable minHeight="65px" defaultValue={state.description}>
-              <EditablePreview />
-              <EditableTextarea
-                value={state.description}
-                onChange={(e) =>
-                  setState({ type: "description", payload: e.target.value })
-                }
-              />
-            </Editable>
+            <Textarea
+              value={state.description}
+              onChange={(e) =>
+                setState({ type: "description", payload: e.target.value })
+              }
+              placeholder="Add details (optional)"
+              rows={3}
+            />
           </FormControl>
 
           {/* Task Status */}
@@ -134,38 +158,50 @@ const CreateTask = ({ isOpen, onClose }) => {
             </Select>
           </Box>
 
-          {/* Tags */}
+          <FormControl mt={4}>
+            <FormLabel>Due date</FormLabel>
+            <Input
+              aria-label="Due date"
+              type="date"
+              value={state.dueDate}
+              onChange={(event) =>
+                setState({ type: "dueDate", payload: event.target.value })
+              }
+            />
+          </FormControl>
+
+          <FormControl mt={4}>
+            <FormLabel>Priority</FormLabel>
+            <Select
+              aria-label="Priority"
+              value={state.priority}
+              onChange={(event) =>
+                setState({ type: "priority", payload: event.target.value })
+              }
+            >
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </Select>
+          </FormControl>
+
           <Box mb="0.5rem">
-            <FormLabel>Tags</FormLabel>
-            <Menu>
-              <MenuButton as={Button} rightIcon={<ChevronDownIcon />}>
-                Select Tags
-              </MenuButton>
-              <MenuList>
-                <MenuOptionGroup
-                  title="Tags"
-                  type="checkbox"
-                  value={state.tags}
-                  onChange={(value) =>
-                    setState({ type: "tags", payload: value })
-                  }
-                >
-                  {tagList.length > 0 &&
-                    tagList.map((item) => {
-                      return (
-                        <MenuItemOption value={item.tag} key={item.tag}>
-                          {item.tag}
-                        </MenuItemOption>
-                      );
-                    })}
-                </MenuOptionGroup>
-              </MenuList>
-            </Menu>
+            <TagSelector
+              value={state.tags}
+              onChange={(value) => setState({ type: "tags", payload: value })}
+              resetKey={isOpen}
+            />
           </Box>
         </ModalBody>
 
         <ModalFooter>
-          <Button colorScheme="blue" mr={3} onClick={createTaskHandler}>
+          <Button
+            colorScheme="blue"
+            mr={3}
+            onClick={createTaskHandler}
+            isLoading={isSubmitting}
+            isDisabled={!state.title.trim()}
+          >
             Create
           </Button>
         </ModalFooter>

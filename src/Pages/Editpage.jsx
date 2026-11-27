@@ -8,10 +8,13 @@ import {
   EditablePreview,
   EditableTextarea,
   Flex,
+  FormControl,
+  FormLabel,
   Heading,
   Input,
   Radio,
   RadioGroup,
+  Select,
   Stack,
   Text,
   Tooltip,
@@ -21,6 +24,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import CreateTask from "../Modals/CreateTask";
+import DueTaskReminders from "../Components/DueTaskReminders";
 import {
   addSubTasks,
   addTag,
@@ -46,6 +50,8 @@ const Editpage = () => {
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDescription, setTaskDescription] = useState("");
   const [taskStatus, setTaskStatus] = useState("");
+  const [taskPriority, setTaskPriority] = useState("medium");
+  const [taskDueDate, setTaskDueDate] = useState("");
   const [taskTags, setTaskTags] = useState([]);
   const [subTasks, setSubTasks] = useState([]);
   const [checkBox, setCheckBox] = useState([]);
@@ -119,6 +125,14 @@ const Editpage = () => {
           tags: value,
         })
       ).then(() => dispatch(getTasks()));
+    } else if (identifier === "taskPriority") {
+      dispatch(updateTasks(id, { priority: value })).then(() =>
+        dispatch(getTasks())
+      );
+    } else if (identifier === "taskDueDate") {
+      dispatch(updateTasks(id, { dueDate: value || null })).then(() =>
+        dispatch(getTasks())
+      );
     }
   };
 
@@ -146,12 +160,16 @@ const Editpage = () => {
 
   useEffect(() => {
     if (tasks) {
-      const currentTask = tasks?.find((item) => item.id === Number(id));
+      const currentTask = tasks?.find(
+        (item) => String(item.id) === String(id)
+      );
 
       if (currentTask) {
         setTaskTitle(currentTask.title);
         setTaskDescription(currentTask.description);
         setTaskStatus(currentTask.task_status);
+        setTaskPriority(currentTask.priority || "medium");
+        setTaskDueDate(currentTask.dueDate || "");
         setTaskTags(currentTask.tags);
         setSubTasks(currentTask.subTasks);
 
@@ -168,6 +186,7 @@ const Editpage = () => {
 
   return (
     <Box width="100%" paddingTop="1rem" color="white" bg={"#899a8e"}>
+      <DueTaskReminders tasks={tasks} />
       <Flex justifyContent="space-around">
         {/* Task title */}
         <Flex
@@ -240,6 +259,39 @@ const Editpage = () => {
 
           <Box>
             <Heading as="h5" size="md" padding="0.5rem 0">
+              Schedule
+            </Heading>
+            <FormControl>
+              <FormLabel fontSize="sm">Due date</FormLabel>
+              <Input
+                type="date"
+                size="sm"
+                value={taskDueDate}
+                onChange={(event) => {
+                  setTaskDueDate(event.target.value);
+                  updateFunc("taskDueDate", event.target.value);
+                }}
+              />
+            </FormControl>
+            <FormControl mt={3}>
+              <FormLabel fontSize="sm">Priority</FormLabel>
+              <Select
+                size="sm"
+                value={taskPriority}
+                onChange={(event) => {
+                  setTaskPriority(event.target.value);
+                  updateFunc("taskPriority", event.target.value);
+                }}
+              >
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </Select>
+            </FormControl>
+          </Box>
+
+          <Box>
+            <Heading as="h5" size="md" padding="0.5rem 0">
               Tags
             </Heading>
             {/* Create new tags */}
@@ -272,15 +324,20 @@ const Editpage = () => {
                   tagList?.map((item) => {
                     return (
                       <Flex
+                        key={item.id}
                         justifyContent={"space-between"}
                         alignItems={"center"}
                       >
-                        <Checkbox key={item.id} value={`${item.tag}`}>
+                        <Checkbox value={`${item.tag}`}>
                           {item.tag}
                         </Checkbox>
-                        <Tooltip label={"Delete Tag"}>
-                          <DeleteIcon onClick={() => deleteTagFunc(item.id)} />
-                        </Tooltip>
+                        {!item.isDefault && (
+                          <Tooltip label={"Delete Tag"}>
+                            <DeleteIcon
+                              onClick={() => deleteTagFunc(item.id)}
+                            />
+                          </Tooltip>
+                        )}
                       </Flex>
                     );
                   })}

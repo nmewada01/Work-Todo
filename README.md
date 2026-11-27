@@ -1,20 +1,45 @@
 ### Work Todo
 
-<b>Description</b> : This is the Todo App where you can add your tasks and subtasks. You can update and delete and create you tasks and subtasks. For use this Todo App you have to first authenticate yourself. You can use this Todo for daily work purpose. you can use this for check your progress or your pending works and also you will add which task you have to do and simply create your subtasks So you can do your work with efficiently and in time.
+Work Todo is a task board for organizing daily work. Create tasks, break them
+into subtasks, group work with tags, and move tasks through Todo, In-progress,
+and Done.
 
-### Tech Stack : REACT,REDUX,CSS,JAVASCRIPT, JSON-SERVER
+Tasks stay on the board while you update their status, check off or add
+subtasks, and edit details in a side drawer. Archive tasks to clear the active
+board without losing them, then restore them from the Archived view; permanent
+deletion remains available in task details. Every account gets protected
+Personal, Official, and Others categories, and can add custom tags; task data
+remains private per user. Search task titles, details, and tags, filter by
+status and category, and sort by update time, creation time, or title to keep a
+busy board manageable. The Progress Overview shows current active task totals
+and daily completions over the past seven days; status history is recorded
+going forward, so older task changes are not included. Tasks can also have a
+due date and low, medium, or high priority. In-app reminders show active tasks
+that are due today or overdue while the app is open.
+
+### Tech stack
+
+React, Redux, Chakra UI, Express, MongoDB Atlas, JWT authentication.
 
 ### Running locally
 
-Create React App loads environment variables from a `.env` file in the project
-root (the same directory as `package.json`), not from `src/`. Configure:
+1. Create a MongoDB Atlas cluster and database user. Allow your development IP
+   in Atlas Network Access.
+2. Copy `.env.example` to `.env`, replace `MONGODB_URI` with your Atlas
+   connection string, and set `JWT_SECRET` to a long random value. URL-encode
+   special characters in the database user's password. Never commit `.env` or
+   share its connection string.
+3. In one terminal, run `npm run server` to connect to MongoDB Atlas and start
+   the API on port 5001.
+4. In another terminal, run `npm start` to start the React app on port 3000.
 
-- `REACT_APP_BASE_API` for the tasks and tags API.
-- `REACT_APP_AUTHENTICATION` for the authentication API.
+The API stores each user's tasks and tags separately. Existing accounts and
+tasks from the old API or local PostgreSQL database are not imported; create a
+new account after configuring MongoDB Atlas.
 
-Start the frontend with `npm start`. The optional local JSON Server is started
-separately with `npm run server` and requires a root-level `db.json`; it provides
-the tasks and tags endpoints, not the authentication API.
+Run frontend tests with `npm test -- --watchAll=false`, backend API tests with
+`npm run test:api` (uses an isolated in-memory MongoDB), or both with
+`npm run test:all`.
 
 ### Tasks : 
 

@@ -13,9 +13,6 @@ import {
   Heading,
   Text,
   useColorModeValue,
-  Editable,
-  EditablePreview,
-  EditableTextarea,
   Divider,
   useToast,
   Spinner,
@@ -38,15 +35,12 @@ const initialState = {
   password: "",
   username: "",
   mobile: 0,
-  description: "",
 };
 
 const reducer = (state, action) => {
   switch (action.type) {
     case "name":
       return { ...state, name: action.payload };
-    case "description":
-      return { ...state, description: action.payload };
     case "email":
       return { ...state, email: action.payload };
     case "password":
@@ -214,21 +208,6 @@ const Signup = () => {
                   }
                 />
               </FormControl>
-            </Box>
-            <Box>
-              <FormLabel>Image</FormLabel>
-              <Editable
-                placeholder="Paste Link Here..."
-                border={"2px solid white"}
-              >
-                <EditablePreview />
-                <EditableTextarea
-                  value={state.description}
-                  onChange={(e) =>
-                    setState({ type: "description", payload: e.target.value })
-                  }
-                />
-              </Editable>
             </Box>
             <Stack spacing={10} pt={2}>
               <Button

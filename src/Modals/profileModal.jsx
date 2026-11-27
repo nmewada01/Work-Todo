@@ -7,8 +7,7 @@ import {
   ModalCloseButton,
   useDisclosure,
   Button,
-  Flex,
-  Image,
+  Stack,
   Text,
 } from "@chakra-ui/react";
 
@@ -23,31 +22,27 @@ export function ProfileModal({ profileData }) {
       <Modal isOpen={isOpen} onClose={onClose}>
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>
-            <Text>
-              Name :{profileData.length !== 0 ? profileData.name : ""}
-            </Text>
-            <Text>
-              UserName :{profileData.length !== 0 ? profileData.username : ""}
-            </Text>
-            <Text>
-              Email :{profileData.length !== 0 ? profileData.email : ""}
-            </Text>
-            <Text>
-              Mobile No :{profileData.length !== 0 ? profileData.mobile : ""}
-            </Text>
-          </ModalHeader>
+          <ModalHeader>Your profile</ModalHeader>
           <ModalCloseButton />
           <ModalBody>
-            <Flex>
-              <Image
-                src={
-                  profileData?.length !== 0
-                    ? profileData.description
-                    : "https://img.icons8.com/fluency/2x/microsoft-todo-2019.png"
-                }
-              />
-            </Flex>
+            <Stack spacing={3} pb={4}>
+              <Text>
+                <Text as="span" fontWeight="bold">Name: </Text>
+                {profileData?.name || "Not available"}
+              </Text>
+              <Text>
+                <Text as="span" fontWeight="bold">Username: </Text>
+                {profileData?.username || "Not available"}
+              </Text>
+              <Text>
+                <Text as="span" fontWeight="bold">Email: </Text>
+                {profileData?.email || "Not available"}
+              </Text>
+              <Text>
+                <Text as="span" fontWeight="bold">Mobile: </Text>
+                {profileData?.mobile || "Not available"}
+              </Text>
+            </Stack>
           </ModalBody>
         </ModalContent>
       </Modal>

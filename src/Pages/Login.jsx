@@ -86,10 +86,10 @@ const Login = () => {
         </Stack>
         <Box rounded={"lg"} boxShadow={"lg"} p={8}>
           <Stack spacing={4}>
-            <FormControl id="username" isRequired>
+            <FormControl id="email" isRequired>
               <FormLabel>Email</FormLabel>
               <Input
-                type="text"
+                type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
