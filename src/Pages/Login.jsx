@@ -41,8 +41,8 @@ const Login = () => {
         password,
       };
 
-      dispatch(login(params, toast)).then((res) => {
-        if (res.payload.msg === "login successfully") {
+      dispatch(login(params)).then((res) => {
+        if (res?.payload?.msg === "login successfully") {
           toast({
             title: "Login Success",
             description: "You are successfully logged in",
@@ -54,7 +54,11 @@ const Login = () => {
           navigate(comingFrom, { replace: true });
         } else {
           toast({
-            title: res.payload.msg,
+            title:
+              res?.payload?.response?.data?.msg ||
+              res?.payload?.msg ||
+              res?.payload?.message ||
+              "Login failed. Check the API configuration and try again.",
             status: "error",
             duration: 3000,
             isClosable: true,

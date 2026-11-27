@@ -45,10 +45,9 @@
 // export { login, register, profile };
 
 import axios from "axios";
-import { setToast } from "../../utils/Authenticate";
 import { saveLocalData } from "../../utils/localStorage";
 import * as types from "./actionTypes";
-const register = (payload, toast) => (dispatch) => {
+const register = (payload) => (dispatch) => {
   dispatch({ type: types.REGISTER_REQUEST });
   return axios
     .post(`${process.env.REACT_APP_AUTHENTICATION}/auth/signup`, payload)
@@ -56,12 +55,11 @@ const register = (payload, toast) => (dispatch) => {
       return dispatch({ type: types.REGISTER_SUCCESS, payload: r.data });
     })
     .catch((e) => {
-      setToast(toast, e.response.data.msg, "error");
-      dispatch({ type: types.REGISTER_FAILURE, payload: e });
+      return dispatch({ type: types.REGISTER_FAILURE, payload: e });
     });
 };
 
-const login = (payload, toast) => (dispatch) => {
+const login = (payload) => (dispatch) => {
   saveLocalData("userCredentials", payload.email);
   dispatch({ type: types.LOGIN_REQUEST });
   return axios
@@ -70,8 +68,7 @@ const login = (payload, toast) => (dispatch) => {
       return dispatch({ type: types.LOGIN_SUCCESS, payload: r.data });
     })
     .catch((e) => {
-      setToast(toast, e.response.data.msg, "error");
-      dispatch({ type: types.LOGIN_FAILURE, payload: e });
+      return dispatch({ type: types.LOGIN_FAILURE, payload: e });
     });
 };
 

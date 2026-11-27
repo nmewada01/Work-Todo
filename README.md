@@ -4,6 +4,17 @@
 
 ### Tech Stack : REACT,REDUX,CSS,JAVASCRIPT, JSON-SERVER
 
+### Running locally
+
+Create React App loads environment variables from a `.env` file in the project
+root (the same directory as `package.json`), not from `src/`. Configure:
+
+- `REACT_APP_BASE_API` for the tasks and tags API.
+- `REACT_APP_AUTHENTICATION` for the authentication API.
+
+Start the frontend with `npm start`. The optional local JSON Server is started
+separately with `npm run server` and requires a root-level `db.json`; it provides
+the tasks and tags endpoints, not the authentication API.
 
 ### Tasks : 
 

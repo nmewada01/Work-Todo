@@ -9,6 +9,9 @@ import CreateTask from "../Modals/CreateTask";
 const Sidebar = () => {
   const dispatch = useDispatch();
   const tagLists = useSelector((state) => state.AppReducer.tags);
+  const hasFetchedTags = useSelector(
+    (state) => state.AppReducer.hasFetchedTags
+  );
   const tasks = useSelector((state) => state.AppReducer.tasks);
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -46,10 +49,10 @@ const Sidebar = () => {
   };
 
   useEffect(() => {
-    if (tagLists.length === 0) {
+    if (!hasFetchedTags) {
       dispatch(getTagsList());
     }
-  }, [dispatch, tagLists.length]);
+  }, [dispatch, hasFetchedTags]);
 
   return (
     <Box

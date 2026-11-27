@@ -7,6 +7,10 @@ import { getTasks } from "../Redux/AppReducer/action";
 
 const Homepage = () => {
   const tasks = useSelector((state) => state?.AppReducer?.tasks);
+  const hasFetchedTasks = useSelector(
+    (state) => state?.AppReducer?.hasFetchedTasks
+  );
+  const isError = useSelector((state) => state?.AppReducer?.isError);
 
   const [searchParams] = useSearchParams();
   const dispatch = useDispatch();
@@ -32,10 +36,10 @@ const Homepage = () => {
   };
 
   useEffect(() => {
-    if (tasks.length === 0) {
+    if (!hasFetchedTasks) {
       dispatch(getTasks());
     }
-  }, [dispatch, tasks.length]);
+  }, [dispatch, hasFetchedTasks]);
 
   return (
     <Box width="100%" paddingTop="1rem" bg={"#4e4b58"}>
@@ -59,6 +63,11 @@ const Homepage = () => {
               TODO
             </Text>
           </Box>
+          {isError && (
+            <Text textAlign="center" padding="1rem">
+              Could not load tasks. Check the API URL and server connection.
+            </Text>
+          )}
           {/* todo tasks */}
           {tasks?.length > 0 &&
             tasks

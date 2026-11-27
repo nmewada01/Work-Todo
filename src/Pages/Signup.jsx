@@ -100,8 +100,8 @@ const Signup = () => {
       setToast(toast, isMobile.message, "error");
       return isMobile.status;
     }
-    dispatch(register(state, toast)).then((res) => {
-      if (res.payload.msg === "signup successfully") {
+    dispatch(register(state)).then((res) => {
+      if (res?.payload?.msg === "signup successfully") {
         toast({
           title: "Registered Successful",
           description: "You are successfully Registered",
@@ -113,7 +113,11 @@ const Signup = () => {
         navigate("/login", { replace: true });
       } else {
         toast({
-          title: res.payload.msg,
+          title:
+            res?.payload?.response?.data?.msg ||
+            res?.payload?.msg ||
+            res?.payload?.message ||
+            "Registration failed. Check the API configuration and try again.",
           status: "error",
           duration: 3000,
           isClosable: true,

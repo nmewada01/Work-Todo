@@ -1,8 +1,22 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import { ChakraProvider } from "@chakra-ui/react";
+import { Provider } from "react-redux";
+import { MemoryRouter } from "react-router-dom";
+import store from "./Redux/store";
+import Login from "./Pages/Login";
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test("renders the login page", () => {
+  render(
+    <MemoryRouter>
+      <Provider store={store}>
+        <ChakraProvider>
+          <Login />
+        </ChakraProvider>
+      </Provider>
+    </MemoryRouter>
+  );
+
+  expect(
+    screen.getByRole("heading", { name: /sign in to your account/i })
+  ).toBeInTheDocument();
 });
