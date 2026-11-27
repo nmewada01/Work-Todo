@@ -75,8 +75,9 @@ const Login = () => {
         spacing={8}
         mx={"auto"}
         maxW={"lg"}
-        py={12}
-        px={6}
+        width={{ base: "calc(100% - 2rem)", sm: "100%" }}
+        py={{ base: 6, sm: 12 }}
+        px={{ base: 4, sm: 6 }}
         color={"white"}
         borderRadius={"2rem"}
         bg={"#4e4b58"}
@@ -84,7 +85,7 @@ const Login = () => {
         <Stack align={"center"}>
           <Heading fontSize={"4xl"}>Sign in to your account</Heading>
         </Stack>
-        <Box rounded={"lg"} boxShadow={"lg"} p={8}>
+        <Box width="100%" rounded={"lg"} boxShadow={"lg"} p={{ base: 4, sm: 8 }}>
           <Stack spacing={4}>
             <FormControl id="email" isRequired>
               <FormLabel>Email</FormLabel>

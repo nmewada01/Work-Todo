@@ -80,9 +80,10 @@ const ProgressOverview = () => {
     <Box
       flex="1"
       minW={0}
-      height="calc(100vh - 2rem)"
-      minH="500px"
-      overflowY="auto"
+      width="100%"
+      height={{ base: "auto", lg: "calc(100dvh - 2rem)" }}
+      minH={{ base: "calc(100dvh - 4.5rem)", lg: "500px" }}
+      overflowY={{ base: "visible", lg: "auto" }}
       padding={{ base: 4, md: 8 }}
       bg="#4e4b58"
       color="white"

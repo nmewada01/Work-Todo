@@ -185,14 +185,20 @@ const Editpage = () => {
   }, [id, tasks]);
 
   return (
-    <Box width="100%" paddingTop="1rem" color="white" bg={"#899a8e"}>
+    <Box width="100%" minW={0} paddingTop="1rem" color="white" bg={"#899a8e"}>
       <DueTaskReminders tasks={tasks} />
-      <Flex justifyContent="space-around">
+      <Flex
+        direction={{ base: "column", lg: "row" }}
+        align="stretch"
+        justifyContent="space-around"
+        gap={3}
+        p={{ base: 3, lg: 0 }}
+      >
         {/* Task title */}
         <Flex
-          width="220px"
+          width={{ base: "100%", lg: "220px" }}
           padding="3px 15px 0 3px"
-          height="95vh"
+          height={{ base: "auto", lg: "95vh" }}
           direction="column"
           justifyContent="space-between"
           overflow="auto"
@@ -351,8 +357,8 @@ const Editpage = () => {
           border="1px solid rgba(0,0,0,0.1)"
           borderRadius="5px"
           padding="0.25rem"
-          width="350px"
-          height="95vh"
+          width={{ base: "100%", lg: "350px" }}
+          height={{ base: "auto", lg: "95vh" }}
           overflow="auto"
           paddingRight="15px"
         >
@@ -404,8 +410,8 @@ const Editpage = () => {
         <Box
           border="1px solid rgba(0,0,0,0.1)"
           borderRadius="5px"
-          width="250px"
-          height="95vh"
+          width={{ base: "100%", lg: "250px" }}
+          height={{ base: "auto", lg: "95vh" }}
           textAlign="center"
         >
           <Flex justifyContent="center" marginTop="1rem">

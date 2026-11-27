@@ -6,7 +6,6 @@ import {
   FormLabel,
   Input,
   InputGroup,
-  HStack,
   InputRightElement,
   Stack,
   Button,
@@ -128,11 +127,19 @@ const Signup = () => {
       justify={"center"}
       bg={useColorModeValue("gray.50", "gray.800")}
     >
-      <Stack spacing={8} mx={"auto"} maxW={"lg"} py={12} px={6}>
+      <Stack
+        spacing={8}
+        mx="auto"
+        width="100%"
+        maxW="lg"
+        py={{ base: 6, sm: 12 }}
+        px={{ base: 4, sm: 6 }}
+      >
         <Box
+          width="100%"
           rounded={"lg"}
           boxShadow={"lg"}
-          p={8}
+          p={{ base: 4, sm: 8 }}
           color={"white"}
           borderRadius={"2rem"}
           bg={"#4e4b58"}
@@ -144,8 +151,8 @@ const Signup = () => {
           </Stack>
           <Divider />
           <Stack spacing={4}>
-            <HStack>
-              <Box>
+            <Stack direction={{ base: "column", sm: "row" }} spacing={4}>
+              <Box flex="1" minW={0}>
                 <FormControl id="Name" isRequired>
                   <FormLabel>Name</FormLabel>
                   <Input
@@ -157,7 +164,7 @@ const Signup = () => {
                   />
                 </FormControl>
               </Box>
-              <Box>
+              <Box flex="1" minW={0}>
                 <FormControl id="username" isRequired>
                   <FormLabel>Username</FormLabel>
                   <Input
@@ -169,7 +176,7 @@ const Signup = () => {
                   />
                 </FormControl>
               </Box>
-            </HStack>
+            </Stack>
             <FormControl id="email" isRequired>
               <FormLabel>Email address</FormLabel>
               <Input

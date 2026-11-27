@@ -182,7 +182,7 @@ const TaskDetailsDrawer = ({
     <>
       <Drawer isOpen={isOpen && Boolean(task)} placement="right" onClose={onClose} size="md">
         <DrawerOverlay />
-        <DrawerContent>
+        <DrawerContent maxW={{ base: "100vw", sm: "28rem" }}>
           <DrawerCloseButton />
           <DrawerHeader borderBottomWidth="1px">
             Task details

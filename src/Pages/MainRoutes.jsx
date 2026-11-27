@@ -1,4 +1,4 @@
-import { Box, Container, Flex, Spinner, Stack } from "@chakra-ui/react";
+import { Box, Container, Flex, Spinner } from "@chakra-ui/react";
 import React from "react";
 import { Route, Routes } from "react-router-dom";
 import Sidebar from "../Components/Sidebar";
@@ -20,10 +20,9 @@ const MainRoutes = () => {
         path="/"
         element={
           <PrivateRoute>
-            <Stack direction="row" width="100%" spacing={2}>
-              <Sidebar />
+            <AppLayout>
               <Homepage />
-            </Stack>
+            </AppLayout>
             {loading && <AppLoadingOverlay />}
           </PrivateRoute>
         }
@@ -32,10 +31,9 @@ const MainRoutes = () => {
         path="/task/:id"
         element={
           <PrivateRoute>
-              <Stack direction="row" width="100%" spacing={2}>
-                <Sidebar />
-                <Editpage />
-              </Stack>
+            <AppLayout>
+              <Editpage />
+            </AppLayout>
             {loading && <AppLoadingOverlay />}
           </PrivateRoute>
         }
@@ -44,10 +42,9 @@ const MainRoutes = () => {
         path="/dashboard"
         element={
           <PrivateRoute>
-            <Stack direction="row" width="100%" spacing={2}>
-              <Sidebar />
+            <AppLayout>
               <ProgressOverview />
-            </Stack>
+            </AppLayout>
             {loading && <AppLoadingOverlay />}
           </PrivateRoute>
         }
@@ -62,6 +59,20 @@ const MainRoutes = () => {
 };
 
 export default MainRoutes;
+
+const AppLayout = ({ children }) => (
+  <Flex
+    direction={{ base: "column", lg: "row" }}
+    width="100%"
+    minH="100dvh"
+    gap={{ base: 0, lg: 2 }}
+  >
+    <Sidebar />
+    <Box as="main" flex="1" minW={0}>
+      {children}
+    </Box>
+  </Flex>
+);
 
 export const loader = () => {
   return (

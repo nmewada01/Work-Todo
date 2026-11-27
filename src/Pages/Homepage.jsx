@@ -152,10 +152,10 @@ const Homepage = () => {
     <Box
       flex="1"
       minW={0}
-      width="auto"
-      height="calc(100vh - 2rem)"
-      minH="500px"
-      paddingTop="1rem"
+      width="100%"
+      height={{ base: "auto", lg: "calc(100dvh - 2rem)" }}
+      minH={{ base: "calc(100dvh - 4.5rem)", lg: "500px" }}
+      padding={{ base: 3, md: 4 }}
       bg="#4e4b58"
     >
       <DndContext
@@ -207,14 +207,16 @@ const Homepage = () => {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               bg="white"
-              maxW={{ base: "100%", md: "360px" }}
+              maxW={{ base: "100%", sm: "360px" }}
+              flex={{ base: "1 1 100%", sm: "0 1 360px" }}
             />
             <Select
               aria-label="Filter tasks by status"
               value={statusFilter}
               onChange={(event) => setStatusFilter(event.target.value)}
               bg="white"
-              maxW="180px"
+              maxW={{ base: "100%", sm: "180px" }}
+              flex={{ base: "1 1 100%", sm: "0 1 180px" }}
             >
               <option value="all">All statuses</option>
               <option value="todo">Todo</option>
@@ -226,7 +228,8 @@ const Homepage = () => {
               value={sortBy}
               onChange={(event) => setSortBy(event.target.value)}
               bg="white"
-              maxW="200px"
+              maxW={{ base: "100%", sm: "200px" }}
+              flex={{ base: "1 1 100%", sm: "0 1 200px" }}
             >
               <option value="updated-newest">Recently updated</option>
               <option value="updated-oldest">Least recently updated</option>
@@ -250,7 +253,13 @@ const Homepage = () => {
                   : "No tasks match these filters."}
               </Text>
             )}
-          <Flex flex="1" minH={0} alignItems="stretch" gap={3}>
+          <Flex
+            flex={{ base: "none", lg: "1" }}
+            minH={{ base: "auto", lg: 0 }}
+            direction={{ base: "column", lg: "row" }}
+            alignItems="stretch"
+            gap={3}
+          >
             {taskColumns
               .filter(
                 (column) =>
@@ -318,11 +327,12 @@ const TaskColumn = ({
       aria-label={`${title} tasks`}
       border="1px solid rgba(255,255,255,1)"
       borderRadius="5px"
-      flex="1"
+      flex={{ base: "none", lg: "1" }}
       minW={0}
-      height="100%"
-      minH={0}
-      overflowY="auto"
+      width={{ base: "100%", lg: "auto" }}
+      height={{ base: "auto", lg: "100%" }}
+      minH={{ base: "170px", lg: 0 }}
+      overflowY={{ base: "visible", lg: "auto" }}
       color="whitesmoke"
       backgroundColor={isOver ? "whiteAlpha.100" : "transparent"}
       transition="background-color 180ms ease, box-shadow 180ms ease"

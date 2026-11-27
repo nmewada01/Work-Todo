@@ -4,7 +4,15 @@ import MainRoutes from "./Pages/MainRoutes";
 
 function App() {
   return (
-    <Container minWidth="6xl" bg={"#e4e7e4"} fontFamily="cursive" >
+    <Container
+      width="100%"
+      maxW="100%"
+      minW={0}
+      minH="100dvh"
+      px={0}
+      bg="#e4e7e4"
+      fontFamily="cursive"
+    >
       <MainRoutes />
     </Container>
   );
