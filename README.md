@@ -42,23 +42,80 @@ Run frontend tests with `npm test -- --watchAll=false`, backend API tests with
 `npm run test:api` (uses an isolated in-memory MongoDB), or both with
 `npm run test:all`.
 
-### Tasks : 
+### Screenshots
 
+#### Sign in
 
-![a](https://user-images.githubusercontent.com/101567054/210246268-daa3c4bd-8d50-4ceb-97ca-dac67de88034.png)
+![Sign-in page](docs/screenshots/sign-in.png)
 
+- **Email and password:** Required credentials for an existing account.
+- **Password visibility:** The eye icon reveals or hides the entered password.
+- **Remember me:** Keeps the account selected for future visits.
+- **Forgot password:** Opens the password recovery flow.
+- **Sign in:** Authenticates the account and opens the task board.
+- **Signup link:** Creates a new account instead.
 
+#### Task board
 
+![Work Todo task board](docs/screenshots/task-board.png)
 
+- **Sidebar:** Shows the user profile, task creation action, active task count,
+  progress page, category counts, and archived task count.
+- **Search and sort controls:** Search titles, descriptions, or tags and sort
+  tasks by status, update time, creation time, or title.
+- **Kanban columns:** Separate cards by `Todo`, `In-progress`, and `Done`.
+- **Task card:** Displays the title, status, due date, priority, categories,
+  summary, and subtask count.
+- **Edit and subtasks:** Use the edit icon to change task details. The subtask
+  area tracks and adds checklist items.
+- **Category counts:** `Official`, `Others`, `Personal`, and `Archived` show
+  how many tasks belong to each view.
 
-## SubTasks : 
+#### Create a task
 
-![b](https://user-images.githubusercontent.com/101567054/210246281-2c2bb103-af13-4863-916c-6dd2417c7366.png)
+![Create New Task modal](docs/screenshots/create-task.png)
 
+- **Title:** The short, required name of the task.
+- **Description:** Optional context or acceptance details.
+- **Task Status:** Starts the task in `Todo`, `In-progress`, or `Done`.
+- **Due date:** Shows the deadline on the task card and enables due reminders.
+- **Priority:** Set work as low, medium, or high priority.
+- **Categories and tags:** Choose `Official`, `Others`, or `Personal`, or add a
+  custom tag.
+- **Create:** Saves the task and places it in the selected status column.
 
+#### Welcome guide
 
-## Authentication
+![Work Todo welcome guide](docs/screenshots/welcome-guide.png)
 
-![d](https://user-images.githubusercontent.com/101567054/210246370-64cba624-f4f4-4b21-b130-d63c87ca01ca.png)
+The welcome dialog introduces the main workflow:
 
-<h1>If you Like Give it a</h1> <img  width="100px" src="https://camo.githubusercontent.com/959f0851ab4758d4d2006c8908a5dd7617112fd8e9d4f0a061bb83a6796ce837/68747470733a2f2f75706c6f61642e77696b696d656469612e6f72672f77696b6970656469612f636f6d6d6f6e732f7468756d622f392f39392f537461725f69636f6e5f7374796c697a65642e7376672f35313270782d537461725f69636f6e5f7374796c697a65642e7376672e706e67"/>
+1. Create a task with its title, description, status, due date, priority, and
+   tags.
+2. Drag task cards between columns or edit the status to move work through the
+   board.
+3. Complete subtasks, then mark the parent task as done.
+4. Filter by category or custom tag to focus on a particular kind of work.
+5. Use due reminders and Progress overview to check deadlines and completions.
+
+#### Progress overview
+
+![Progress overview](docs/screenshots/progress-overview.png)
+
+- **Status totals:** Shows the number of tasks in `To do`, `In progress`, and
+  `Completed`.
+- **Weekly chart:** Displays tasks marked done in the latest status update
+  for each of the past seven days.
+- **Refresh:** Reloads the summary and chart.
+- **History note:** Completion history starts when the status tracking feature
+  becomes available; earlier changes are not reconstructed.
+
+#### Archived tasks
+
+![Archived tasks view](docs/screenshots/archived-tasks.png)
+
+- **Archived board:** Only archived tasks appear in this view.
+- **Status columns:** Archived tasks remain grouped by their last active status.
+- **Search and filters:** Narrow the archive by text, status, tag, or update
+  time.
+- **Restore:** Open task details and restore the task to the active board.
